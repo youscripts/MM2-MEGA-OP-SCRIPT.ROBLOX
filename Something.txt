@@ -1,0 +1,87 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SimpleGUI"
+gui.Parent = CoreGui
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 200)
+frame.Position = UDim2.new(0.5, -150, 0.5, -100)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 50)
+frame.BorderSizePixel = 2
+frame.BorderColor3 = Color3.fromRGB(150, 150, 255)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -30, 0, 30)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.Text = "Control"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.Parent = frame
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -30, 0, 0)
+closeBtn.Text = "✕"
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.BackgroundTransparency = 1
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextScaled = true
+closeBtn.Parent = frame
+closeBtn.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+local textBox = Instance.new("TextBox")
+textBox.Size = UDim2.new(0.9, 0, 0, 35)
+textBox.Position = UDim2.new(0.05, 0, 0.25, 0)
+textBox.BackgroundColor3 = Color3.fromRGB(50, 50, 80)
+textBox.BorderSizePixel = 1
+textBox.BorderColor3 = Color3.fromRGB(150, 150, 255)
+textBox.Text = ""
+textBox.TextColor3 = Color3.new(1, 1, 1)
+textBox.PlaceholderText = "Enter text..."
+textBox.Font = Enum.Font.Gotham
+textBox.TextSize = 18
+textBox.ClearTextOnFocus = false
+textBox.Parent = frame
+
+local submitBtn = Instance.new("TextButton")
+submitBtn.Size = UDim2.new(0.9, 0, 0, 35)
+submitBtn.Position = UDim2.new(0.05, 0, 0.50, 0)
+submitBtn.Text = "Submit"
+submitBtn.BackgroundColor3 = Color3.fromRGB(50, 150, 50)
+submitBtn.TextColor3 = Color3.new(1, 1, 1)
+submitBtn.Font = Enum.Font.GothamBold
+submitBtn.TextScaled = true
+submitBtn.BorderSizePixel = 0
+submitBtn.Parent = frame
+
+local duplicateBtn = Instance.new("TextButton")
+duplicateBtn.Size = UDim2.new(0.9, 0, 0, 35)
+duplicateBtn.Position = UDim2.new(0.05, 0, 0.72, 0)
+duplicateBtn.Text = "Duplicate object"
+duplicateBtn.BackgroundColor3 = Color3.fromRGB(200, 150, 50)
+duplicateBtn.TextColor3 = Color3.new(1, 1, 1)
+duplicateBtn.Font = Enum.Font.GothamBold
+duplicateBtn.TextScaled = true
+duplicateBtn.BorderSizePixel = 0
+duplicateBtn.Parent = frame
+
+UserInputService.InputBegan:Connect(function(input, processed)
+    if processed then return end
+    if input.KeyCode == Enum.KeyCode.Backspace then
+        if gui then gui:Destroy() end
+    end
+end)
+
+print("GUI loaded.")
